@@ -18,3 +18,21 @@ By extracting the qr URL and tracking their Network stuffs, there's this one end
 With that, we can simply send a request, check if the response has "设备工作中，请更换设备使用" anywhere in it, and we're done
 
 ![UI](docs/UI.png)
+
+## LED display
+On a Raspberry Pi 5, run `cargo run --bin led_display`. The binary checks each
+machine every 10 seconds and drives its corresponding BCM GPIO pin high when
+available, and low when in use or when the availability check fails:
+
+| Machine | BCM GPIO |
+| --- | ---: |
+| Washer 1 | 0 |
+| Washer 2 | 5 |
+| Washer 3 | 6 |
+| Washer 4 | 13 |
+| Washer 5 | 19 |
+| Dryer | 26 |
+
+Use a current-limiting resistor with each LED. GPIO 0 is also the Raspberry
+Pi's ID_SD pin, normally reserved for HAT identification; verify that using it
+will not conflict with attached hardware.
